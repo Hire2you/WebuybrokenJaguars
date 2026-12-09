@@ -880,6 +880,15 @@ export default function KentHubPage() {
         </RevealGroup>
       </Section>
 
+      <Section id="kent-local-pages" background="offwhite" compact>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">Selling a broken Jaguar in a Kent town?</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-brand-slate">See how collection works in Maidstone and Medway, including what details help us assess a non-runner or a Jaguar with a repair quote.</p>
+        <nav aria-label="Kent town pages" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+          <Link href="/sell-my-broken-jaguar-kent/maidstone" className="font-semibold text-brand-green underline underline-offset-4">Maidstone</Link>
+          <Link href="/sell-my-broken-jaguar-kent/medway" className="font-semibold text-brand-green underline underline-offset-4">Medway</Link>
+        </nav>
+      </Section>
+
       <Testimonials />
 
       <FAQ faqs={KENT_FAQS} valuationHref={VALUATION_HREF} />

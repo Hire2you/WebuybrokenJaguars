@@ -866,6 +866,12 @@ export default function SouthLondonHubPage() {
         </RevealFrom>
       </Section>
 
+      <Section id="south-london-town-pages" background="offwhite" compact>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">Selling a broken Jaguar in Croydon?</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-brand-slate">See the local collection information for Croydon, including details to share when the Jaguar is parked in a restricted car park or cannot move.</p>
+        <nav aria-label="South London town pages" className="mt-5 flex flex-wrap gap-x-6 gap-y-3"><Link href="/sell-my-broken-jaguar-south-london/croydon" className="font-semibold text-brand-green underline underline-offset-4">Croydon</Link></nav>
+      </Section>
+
       <FAQ faqs={SOUTH_LONDON_FAQS} valuationHref={VALUATION_HREF} />
 
       <CTAband id="valuation" />

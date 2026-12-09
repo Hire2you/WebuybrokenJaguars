@@ -54,7 +54,7 @@ export const COUNTIES: LocationCounty[] = [
       town("Gillingham"),
       town("Gravesend"),
       town("Herne Bay"),
-      town("Maidstone"),
+      { name: "Maidstone", slug: "maidstone", published: true },
       town("Margate"),
       {
         name: "Medway",
@@ -81,7 +81,7 @@ export const COUNTIES: LocationCounty[] = [
       town("Basildon"),
       town("Billericay"),
       town("Braintree"),
-      town("Brentwood"),
+      { name: "Brentwood", slug: "brentwood", published: true },
       town("Canvey Island"),
       town("Chelmsford"),
       town("Clacton-on-Sea"),
@@ -179,7 +179,7 @@ export const COUNTIES: LocationCounty[] = [
     towns: [
       town("Bexley"),
       town("Bromley"),
-      town("Croydon"),
+      { name: "Croydon", slug: "croydon", published: true },
       town("Greenwich"),
       town("Kingston upon Thames"),
       town("Lambeth"),

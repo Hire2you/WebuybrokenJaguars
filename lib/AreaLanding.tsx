@@ -18,6 +18,7 @@ export type AreaContent = {
   sections: { heading: string; paragraphs: string[]; bullets?: string[]; links?: {label:string;href:string}[] }[];
   faqs: {question:string;answer:string}[];
   nearby: {label:string;href:string}[];
+  childAreas?: {label:string;href:string}[];
 };
 
 export function areaMetadata(page: AreaContent): Metadata {
@@ -60,8 +61,9 @@ export default function AreaLanding({page}:{page:AreaContent}) {
     {page.sections.map((section,index)=><Section id={`area-detail-${index+1}`} key={section.heading} background={index%2===0?"offwhite":"white"}>
       <div className="mx-auto max-w-4xl"><h2 className="text-3xl font-bold tracking-tight text-ink">{section.heading}</h2>{section.paragraphs.map(p=><p key={p} className="mt-5 text-base leading-relaxed text-brand-slate md:text-lg">{p}</p>)}
       {section.bullets?<ul className="mt-6 grid gap-3 sm:grid-cols-2">{section.bullets.map(p=><li key={p} className="flex gap-3 text-brand-slate"><Check size={19} className="mt-1 shrink-0 text-brand-green" aria-hidden="true"/>{p}</li>)}</ul>:null}
-      {section.links?<div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">{section.links.map(link=><Link key={link.href} href={link.href} className="font-semibold text-brand-green underline underline-offset-4">{link.label}</Link>)}</div>:null}</div>
+      {section.links?<div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">{section.links.map(link=>link.href.startsWith("http")?<a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand-green underline underline-offset-4">{link.label}</a>:<Link key={link.href} href={link.href} className="font-semibold text-brand-green underline underline-offset-4">{link.label}</Link>)}</div>:null}</div>
     </Section>)}
+    {page.childAreas?.length ? <Section id="local-area-pages" background="white" compact><h2 className="text-2xl font-bold text-ink">Local Jaguar collection pages</h2><p className="mt-3 max-w-3xl leading-relaxed text-brand-slate">Read the collection information for specific towns and nearby areas.</p><nav aria-label="Local collection pages" className="mt-5 flex flex-wrap gap-x-6 gap-y-3">{page.childAreas.map(link=><Link key={link.href} href={link.href} className="font-semibold text-brand-green underline underline-offset-4">{link.label}</Link>)}</nav></Section> : null}
     <Section id="jaguar-models" background="green" compact><h2 className="text-2xl font-bold text-white">From the XE to the I-Pace</h2><p className="mt-3 max-w-3xl leading-relaxed text-white/85">We buy Jaguar saloons, sports cars and SUVs, including the XK, F-Type, S-Type, X-Type and older models. A fault or a missing MOT does not stop you requesting an offer.</p><div className="mt-5 flex flex-wrap gap-3">{models.map(model=><Link key={model.href} href={model.href} className="rounded-full border border-white/40 px-4 py-2 font-semibold text-white hover:bg-white/10">{model.label}</Link>)}</div></Section>
     <Section id="sale-process" background="white"><h2 className="text-3xl font-bold tracking-tight text-ink">Your offer, collection and payment</h2><ol className="mt-8 grid gap-8 md:grid-cols-3">{[
       {Icon:FileCheck,title:"1. Tell us about the Jaguar",body:"Send the vehicle details and describe any faults, damage or missing items. The valuation is free and you decide whether to accept."},

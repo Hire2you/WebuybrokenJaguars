@@ -727,6 +727,12 @@ export default function EssexHubPage() {
         </RevealFrom>
       </Section>
 
+      <Section id="essex-town-pages" background="offwhite" compact>
+        <h2 className="text-2xl font-bold tracking-tight text-ink">Selling a broken Jaguar in an Essex town?</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-brand-slate">Read the Brentwood collection details and what information helps us assess a damaged Jaguar or a car that cannot be driven.</p>
+        <nav aria-label="Essex town pages" className="mt-5 flex flex-wrap gap-x-6 gap-y-3"><Link href="/sell-my-broken-jaguar-essex/brentwood" className="font-semibold text-brand-green underline underline-offset-4">Brentwood</Link></nav>
+      </Section>
+
       <FAQ faqs={ESSEX_FAQS} valuationHref={VALUATION_HREF} />
 
       <CTAband id="valuation" />
